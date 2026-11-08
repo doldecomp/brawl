@@ -6205,7 +6205,7 @@ CC008000:WGPIPE
 27,1,222B98:initCameraParam__5StageFv
 27,1,222FA8:testCollDataInit__5StageFP9gfArchiveP10grCollDataUl
 27,1,223140:testStageParamInit__5StageFP9gfArchivei
-27,1,223320:stageParamChange__5StageF
+27,1,223320:stageParamChange__5StageFi
 27,1,223398:testStageDataInit__5StageFP9gfArchiveii
 27,1,22341C:getFighterStartPos__5StageFP5Vec3fi
 27,1,223458:getFighterReStartPos__5StageFP5Vec3fi
