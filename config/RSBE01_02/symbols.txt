@@ -34887,3 +34887,4 @@ lbl_805A5138 = .sbss2:0x805A5138; // type:object size:0x8 data:4byte
 lbl_805A5140 = .sbss2:0x805A5140; // type:object size:0x8
 lbl_805A5148 = .sbss2:0x805A5148; // type:object size:0x8
 lbl_805A5150 = .sbss2:0x805A5150; // type:object size:0x4
+preSet2dScene__5ecMgrFb = .text:0x800606C4; // type:function size:0x30
