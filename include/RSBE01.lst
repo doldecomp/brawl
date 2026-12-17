@@ -508,6 +508,7 @@ CC008000:WGPIPE
 80060584:setMdlEnableUpdate__5ecMgrFUlbSc
 80060618:setMdlFrame__5ecMgrFUlfSc
 800606A8:preSetAnmIdx__5ecMgrFiiiiii
+800606C4:preSet2dScene__5ecMgrFb
 80060C54:endEffect__5ecMgrFUl
 80060D8C:killEffect__5ecMgrFUlUlUl
 8006102C:setSlowRate__5ecMgrFUlUl
