@@ -674,6 +674,8 @@ public:
     ResMatChan GetResMatChan() {
         return ResMatChan(&ref().chan);
     }
+
+    void DCStore(bool sync);
 };
 
 } // namespace g3d
