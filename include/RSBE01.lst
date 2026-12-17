@@ -5975,6 +5975,8 @@ CC008000:WGPIPE
 27,1,18D320:__dt__51soEventUnitWithWorkArea<22soCaptureEventObserver,4>Fv
 27,1,18D554:__dt__59soEventUnitWithWorkArea<30soCollisionAttackEventObserver,4>Fv
 27,1,18D610:__dt__53soEventUnitWithWorkArea<24soSituationEventObserver,4>Fv
+27,1,192278:getConstantFloatKirby__16soModuleAccesserFUl
+27,1,1922CC:getConstantIntKirby__16soModuleAccesserFUl
 27,1,192D4C:__ct__18ftFighterBuildDataFl6ftKindQ25Heaps8HeapTypeQ25Heaps8HeapTypeQ25Heaps8HeapTypeUcP16soModuleAccesserlPvPv
 27,1,192DE8:getAnimCmdData__18ftFighterBuildDataCFUll
 27,1,192E88:getAnimCmdDisguiseList__18ftFighterBuildDataCFbl
@@ -6165,6 +6167,7 @@ CC008000:WGPIPE
 27,1,1D57D0:clearPattern__18ftLogPatternModuleFv
 27,1,1D727C:addAttackInfo__21ftLogAttackInfoModuleFRC15soLogAttackInfo
 27,1,1D72F4:getAttackInfo__21ftLogAttackInfoModuleFUl
+27,1,1E1B14:wnSimple_activate
 27,1,1E9658:getFrameRuleTime__5StageFv
 27,1,1ED054:getAIRange__5StageFv
 27,1,1F27DC:setDangerZone__5aiMgrFP5Vec2fP5Vec2fibb
@@ -6714,6 +6717,20 @@ CC008000:WGPIPE
 27,1,2A9E50:getLotOneItemKind__9itManagerFP14itGenSheetKind7itGenIdPQ29itManager10ItemSwitchb
 27,1,2C3FE4:create__13muAdvSealTaskFPC18muAdvSealTaskParamP9gfArchive
 27,1,2C40E8:getResourcePackData__13muAdvSealTaskFPPCcPUl
+27,1,30FA2C:convOrigToCorrectId__29ftKirbyCopyAbilityIdConverterFlUlP16soModuleAccesserUl
+27,1,358CF4:ftMetaknightStatusUniqProcessSpecialNSpin_execStatus
+27,1,358FAC:__dt__41ftMetaknightStatusUniqProcessSpecialNSpinFv
+27,1,358FEC:__sinit_\ft_metaknight_status_uniq_process_special_n_spin_cpp
+27,1,359014:ftMetaknightKineticTransactor_changeKinetic
+27,1,359750:ftMetaknightKineticTransactor_updateEnergySub_0
+27,1,3598EC:ftMetaknightKineticTransactor_updateEnergySub_1
+27,1,359AE8:ftMetaknightKineticTransactor_updateEnergySub_2
+27,1,359CE4:ftMetaknightKineticTransactor_updateEnergySub_3
+27,1,359DF8:ftMetaknightKineticTransactor_updateEnergySub_4
+27,1,359F64:ftMetaknightKineticTransactor_updateEnergySub_5
+27,1,35A09C:__ct__22ftMetaknightTransactorFv
+27,1,35A0AC:__dt__22ftMetaknightTransactorFv
+27,1,35A0EC:ftMetaknightTransactor_activeArticle
 27,1,3CBCBC:userProc__23moMeleeDrawDownCallbackFv
 27,1,3CBCD4:_prolog
 27,1,3CBD38:_epilog
@@ -6869,6 +6886,7 @@ CC008000:WGPIPE
 27,6,58D8:g_stTriggerMng
 27,6,5910:g_stLoaderManager
 27,6,5B98:g_stEnemyIdManager
+27,6,7B0C:g_ftKirbyCopyAbilityIdConverter
 27,6,8CC8:bss_loc_8cc8__22@unnamed@mo_melee_cpp@
 27,6,8CE0:bss_loc_8ce0
 

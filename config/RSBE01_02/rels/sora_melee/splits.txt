@@ -96,6 +96,9 @@ mo_melee/sora_melee/ft/ft_extend_param_accesser.cpp:
 	.data       start:0x0002BC00 end:0x0002BCA0
 	.bss        start:0x00004568 end:0x00004648
 
+mo_melee/sora_melee/ft/ft_kirby_util.cpp:
+	.text       start:0x00192278 end:0x00192320
+
 mo_melee/sora_melee/ft/ft_fighter_build_data.cpp:
 	.text       start:0x00192D4C end:0x00193378
 	.ctors      start:0x00000258 end:0x0000025C
