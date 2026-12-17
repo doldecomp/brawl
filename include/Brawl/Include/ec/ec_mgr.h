@@ -29,6 +29,7 @@ public:
     void setParent(u32 handleId1, u32 handleId2, const char*, bool);
     void pushsetCurrentGroup(u32 p1);
     void popCurrentGroup();
+    void preSet2dScene(bool set2d);
     void preSetAnmIdx(int chrIndex, int visIndex, int patIndex, int srtIndex, int clrIndex, int shpIndex);
     void setGroundAttach(u32, soGroundModule* groundModule);
     void setGroundAttach(u32, grCollisionLineWork* lineWork);

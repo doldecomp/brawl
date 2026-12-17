@@ -487,6 +487,7 @@ CC008000:WGPIPE
 8005E0FC:requestFill__8efScreenFfiiP8_GXColor
 8005E5C8:isValid__14efScreenHandleCFv
 8005EC64:searchResourceID__5ecMgrFPc
+800606C4:preSet2dScene__5ecMgrFb
 8005F708:pushsetCurrentGroup__5ecMgrFUl
 8005F72C:popCurrentGroup__5ecMgrFv
 8005F774:setDrawPrio__5ecMgrFi
