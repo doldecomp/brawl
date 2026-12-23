@@ -1615,7 +1615,10 @@ config.libs = [
         "mw_version": config.linker_version,
         "cflags": cflags_rel,
         "host": False,
-        "objects": [],
+        "objects": [
+            Object(NonMatching, "mo_stage/st_battles/st_battles.cpp"),
+            Object(NonMatching, "mo_stage/st_battles/gr_battles.cpp"),
+        ],
     },
     {
         "lib": "st_config",
@@ -1806,7 +1809,10 @@ config.libs = [
         "mw_version": config.linker_version,
         "cflags": cflags_rel,
         "host": False,
-        "objects": [],
+        "objects": [
+            Object(NonMatching, "mo_stage/st_homerun/st_homerun.cpp"),
+            Object(NonMatching, "mo_stage/st_homerun/gr_homerun.cpp"),
+        ],
     },
     {
         "lib": "st_ice",
