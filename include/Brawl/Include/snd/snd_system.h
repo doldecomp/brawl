@@ -4,6 +4,7 @@
 #include <snd/snd_id.h>
 #include <types.h>
 #include <nw4r/snd/snd_SoundHeap.h>
+#include <nw4r/snd/snd_Sound3DActor.h>
 #include <nw4r/snd/snd_Sound3DManager.h>
 #include <nw4r/snd/snd_Sound3DListener.h>
 #include <nw4r/snd/snd_DvdSoundArchive.h>
@@ -38,13 +39,17 @@ public:
     void loadCommon();
 
     s32 playSE(SndID sndID, int unk, int unk2, int unk3, int unk4);
+    s32 playSE(SndID sndID, nw4r::snd::Sound3DActor* actor, int unk, int unk2, int unk3, int unk4);
     void stopSE(s32 handleId, s32 p2);
     void stopSE(s8 handleIndex, s32 p2);
     void setBGMVol(bool setImmediately, float volume);
     void setEffectVol(bool unused, bool setImmediately, float volume);
     s32 prepareSE(SndID p1, s32 p2, s32 p3);
+    s32 prepareSE(SndID p1, nw4r::snd::Sound3DActor* actor, s32 p3, s32 p4);
+    bool isPrepared(s32 handleId) const;
     void setPan(s32 p1, float p2);
     void startSE(s32 p1, s32 p2, s32 p3);
+    void stopSEID(s32 p1, SndID sndID, s32 p3) const;
     bool isPlay(s32 handleId);
     bool isPlaySEID(SndID sndID);
     bool playBGM(int bgmId, u32 fade, bool);

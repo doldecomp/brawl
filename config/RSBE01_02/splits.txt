@@ -196,6 +196,12 @@ sora/ec/ec_trace_mgr.cpp:
 	.text       start:0x80065458 end:0x80065B60
 	.sdata2     start:0x805A1988 end:0x805A1990
 
+sora/snd/snd_3d_generator.cpp:
+	.text       start:0x80079550 end:0x800797AC
+	.data       start:0x80454530 end:0x80454550
+	.sdata      start:0x8059DB78 end:0x8059DB80
+	.sdata2     start:0x805A1B08 end:0x805A1B10
+
 sora/snd/snd_init_thread.cpp:
 	.text       start:0x800797AC end:0x800798E8
 	.data       start:0x80454550 end:0x80454580

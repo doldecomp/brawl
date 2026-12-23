@@ -900,6 +900,7 @@ config.libs = [
             Object(NonMatching, "sora/ip/ip_network_producer.cpp"),
             Object(Matching, "sora/ef/ef_screen_handle.cpp"),
             Object(Matching, "sora/ec/ec_trace_mgr.cpp"),
+            Object(Matching, "sora/snd/snd_3d_generator.cpp"),
             Object(Matching, "sora/snd/snd_init_thread.cpp"),
             Object(Matching, "sora/mv/mv_THPAudioDecode.cpp"),
             Object(Matching, "sora/mv/mv_THPRead.cpp"),
