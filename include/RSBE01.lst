@@ -446,6 +446,9 @@ CC008000:WGPIPE
 800449B8:removeExist__6utListFP10utListNode
 80044A50:getNode__6utListFUl
 80044A98:isExistNode__6utListCFP10utListNode
+800455E0:addArchive__16utArchiveManagerFP9gfArchive
+80045DC0:isLoaded__16utArchiveManagerCFUlPUl
+80045E64:removeArchive__16utArchiveManagerFUl
 800465F0:getResFileFromId__16utArchiveManagerFl11ARCNodeTypeUlUlUl
 800466A0:getPublicAddress__16utArchiveManagerFUlPCcUsUlUl
 80046790:resolveReference__16utArchiveManagerFUlUlUlUlUlUl
@@ -594,6 +597,7 @@ CC008000:WGPIPE
 8007321C:setupBuffers__9sndSystemFv
 80073B68:loadSoundGroup__9sndSystemF10SndGroupIDib
 80073C98:freeGroup__9sndSystemFii
+80073D08:isSoundGroupLoadFinished__9sndSystemCF10SndGroupID
 80073D18:isSoundGroupLoaded__9sndSystemF10SndGroupID
 80073D20:loadCommon__9sndSystemFv
 80073DB0:playBGM__9sndSystemFiUlb
@@ -5626,6 +5630,8 @@ CC008000:WGPIPE
 27,1,6FB80:getBinFile__20soResourceModuleImplFUlUsl
 27,1,6FC4C:getFile__20soResourceModuleImplFUl11ARCNodeTypeUs
 27,1,6FCEC:getResourceIdAccesser__20soResourceModuleImplFv
+27,1,6FCF4:create__11soArchiveDbFUlUl
+27,1,6FDE0:remove__11soArchiveDbFUl
 27,1,6FE80:getManager__11soArchiveDbFUl
 27,1,735C8:getInt__16soAnimCmdArgListFUl
 27,1,736B8:getFloat__16soAnimCmdArgListFUl
@@ -5670,6 +5676,7 @@ CC008000:WGPIPE
 27,1,8CB9C:getTeamOwnerId__23soExternalValueAccesserFP11StageObject
 27,1,8CBF4:getStatusKind__23soExternalValueAccesserFP11StageObject
 27,1,8CC4C:getSituationKind__23soExternalValueAccesserFP11StageObject
+27,1,8CC68:getAreaIndexFromId__23soExternalValueAccesserFP11StageObjecti
 27,1,8CCC4:getWorkInt__23soExternalValueAccesserFP11StageObjectUl
 27,1,8CCFC:getWorkFlag__23soExternalValueAccesserFP11StageObjectUl
 27,1,8CE24:getControllerModule__23soExternalValueAccesserFP11StageObject
@@ -7124,6 +7131,9 @@ CC008000:WGPIPE
 // .text
 41,1,0:__register_global_object
 41,1,1C:__destroy_global_chain
+41,1,70:create__5EnemyFUlP8emCreate
+41,1,108:start__5EnemyFP5EnemyP8emCreate
+41,1,188:remove__5EnemyFP5Enemy
 41,1,2958:addObserver__22soAnimCmdEventObserverFsSc
 41,1,3B54:getNameMsgId__5EnemyFv
 41,1,3B74:getFaceTexPtr__5EnemyFUl
@@ -7134,22 +7144,43 @@ CC008000:WGPIPE
 41,1,C6B0:create__9emManagerFUlUlUc
 41,1,C7B4:remove__9emManagerFv
 41,1,C804:getInstance__9emManagerFv
+41,1,C810:__ct__9emManagerFUlPQ29emManager5EntryUlPQ29emManager5EntryUc
+41,1,C8D0:clear__Q29emManager5EntryFv
+41,1,C934:__dt__9emManagerFv
 41,1,C9D4:createEnemy__9emManagerFP8emCreate
+41,1,CB10:isParent__9emManagerCFii
+41,1,CB58:clearParentCallback__9emManagerFii
 41,1,CBD4:removeEnemy__9emManagerFi
+41,1,CC44:forEachEnemy__9emManagerCFUlPFii_b
 41,1,CCE4:removeEnemyAll__9emManagerFv
-41,1,CE84:getEnemyPtrFromId__9emManagerFi
-41,1,CF18:getEnemyCount__9emManagerFv
-41,1,CF8C:getEnemyCountFromKind__9emManagerF6emKind
-41,1,D0A8:isEnemyExist__9emManagerFi
+41,1,CD5C:getEnemyEntry__9emManagerCFUl
+41,1,CD80:getEntryEnemyPtrFromId__9emManagerCFUl
+41,1,CE10:getEmptyEnemyEntryIndex__9emManagerCFv
+41,1,CE84:getEnemyPtrFromId__9emManagerCFi
+41,1,CECC:getEnemyPtr__9emManagerCFi
+41,1,CEF0:isEnemyCreatable__9emManagerCFv
+41,1,CF18:getEnemyCount__9emManagerCFv
+41,1,CF8C:getEnemyCountFromKind__9emManagerCF6emKind
+41,1,D044:getParentCreateIdFromId__9emManagerCFUl
+41,1,D0A8:isEnemyExist__9emManagerCFUl
+41,1,D108:getEnemyCreateIdFromAreaId__9emManagerCFi
+41,1,D1A4:set__Q29emManager5EntryFPv6emKindii
 41,1,D20C:preloadArchive__9emManagerFP9gfArchiveP9gfArchiveP9gfArchiveP9gfArchive6emKindb
-41,1,D380:isCompArchive__9emManagerFi
-41,1,D42C:isCompArchiveAll__9emManagerFv
+41,1,D380:isCompArchive__9emManagerCFi
+41,1,D42C:isCompArchiveAll__9emManagerCFv
 41,1,D4B8:removeArchive__9emManagerFi
 41,1,D528:removeArchiveAll__9emManagerFv
-41,1,D5C4:getEntryPreloadArchivePtrFromId__9emManagerFi
-41,1,D6B8:getPreloadArchiveCountFromKind__9emManagerF6emKind
-41,1,D770:getPreloadArchivePtrFromKind__9emManagerF6emKind
-41,1,D828:getPreloadArchiveCreateIdFromKind__9emManagerF6emKind
+41,1,D5A0:getPreloadArchiveEntry__9emManagerCFUl
+41,1,D5C4:getEntryPreloadArchivePtrFromId__9emManagerCFUl
+41,1,D644:getEmptyPreloadArchiveEntryIndex__9emManagerCFv
+41,1,D6B8:getPreloadArchiveCountFromKind__9emManagerCF6emKind
+41,1,D770:getPreloadArchivePtrFromKind__9emManagerCF6emKind
+41,1,D828:getPreloadArchiveCreateIdFromKind__9emManagerCF6emKind
+41,1,D8D4:__ct__9emArchiveFP9gfArchiveP9gfArchiveP9gfArchiveP9gfArchive6emKind
+41,1,D9AC:__dt__9emArchiveFv
+41,1,DA00:isComp__9emArchiveCFv
+41,1,DAEC:remove__9emArchiveCFv
+41,1,DB84:getWeaponResourceId__9emArchiveCFv
 41,1,DB8C:createInstance<8emKuribo>__5EnemyFUlP8emCreate_P5Enemy
 41,1,DBE0:createInstance<10emPopperam>__5EnemyFUlP8emCreate_P5Enemy
 41,1,DC34:createInstance<7emPacci>__5EnemyFUlP8emCreate_P5Enemy
@@ -7739,6 +7770,8 @@ CC008000:WGPIPE
 41,5,15BC:__RTTI__41soEventObserver<22soAnimCmdEventObserver>
 41,5,15C4:__vt__10soNullable
 41,5,15DC:__RTTI__10soNullable
+41,5,1638:__vt__9emManager
+41,5,1650:__RTTI__9emManager
 41,5,1658:CreateFuncPtrTable__6emInfo
 41,5,174C:ModifyExParamFuncPtrTable__6emInfo
 41,5,1840:DeleteExParamFuncPtrTable__6emInfo
@@ -7872,6 +7905,7 @@ CC008000:WGPIPE
 
 // .bss
 41,6,0:__global_destructor_chain
+41,6,30:g_emManager
 41,6,44:g_emInfo
 41,6,26C:g_wnemHeapModule
 41,6,2B4:g_emBorborasParamAccesser
