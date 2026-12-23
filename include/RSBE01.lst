@@ -10045,6 +10045,24 @@ CC008000:WGPIPE
 // .text
 111,1,0:__register_global_object
 111,1,1C:__destroy_global_chain
+111,1,C4BC:ftClassInfoImpl_ftMetaknight_ct
+111,1,C710:ftMetaknightStatusUniqProcessSpecialSRush_execStatus
+111,1,C820:ftMetaknightStatusUniqProcessSpecialSRush_initStatus
+111,1,C91C:__dt__41ftMetaknightStatusUniqProcessSpecialSRushFv
+111,1,C9B8:ftMetaknightStatusUniqProcessSpecialSEnd_execStatus
+111,1,CB48:ftMetaknightStatusUniqProcessSpecialSEnd_initStatus
+111,1,CBCC:__dt__40ftMetaknightStatusUniqProcessSpecialSEndFv
+111,1,CF10:ftMetaknightStatusUniqProcessFinalAttackGallery_initStatus
+111,1,D184:__dt__47ftMetaknightStatusUniqProcessFinalAttackGalleryFv
+111,1,D428:ftMetaknightStatusUniqProcessFinalEnd_initStatus
+111,1,D654:__dt__37ftMetaknightStatusUniqProcessFinalEndFv
+111,1,D6EC:ftMetaknightStatusUniqProcessFinalHitWait_initStatus
+111,1,D828:ftMetaknightStatusUniqProcessFinalHitWait_execStatus
+111,1,DCCC:__dt__41ftMetaknightStatusUniqProcessFinalHitWaitFv
+111,1,109DC:__dt__31wnMetaknightMantleParamAccesserFv
+111,1,11040:wnMetaknightMantleParamAccesser_getParamFloat
+111,1,11060:wnMetaknightMantleParamAccesser_getParamInt
+111,1,11080:wnMetaknightMantleParamAccesser_getParamIndefinite
 111,1,112A4:_prolog
 111,1,112EC:_epilog
 111,1,11334:_unresolved
