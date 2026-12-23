@@ -426,6 +426,9 @@ public:
     {
         return *m_enumerationStart->m_paramCustomizeModule;
     }
+
+    float getConstantFloatKirby(u32);
+    int getConstantIntKirby(u32);
 };
 static_assert(sizeof(soModuleAccesser) == 0xE0, "Class is wrong size!");
 
