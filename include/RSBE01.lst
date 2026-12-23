@@ -7951,6 +7951,17 @@ CC008000:WGPIPE
 // .text
 43,1,0:__register_global_object
 43,1,1C:__destroy_global_chain
+43,1,70:create__13stBattleFieldFv
+43,1,A4:__ct__13stBattleFieldFv
+43,1,178:__dt__13stBattleFieldFv
+43,1,1E4:loading__13stBattleFieldFv
+43,1,1EC:createObj__13stBattleFieldFv
+43,1,680:setStageData__6GroundFPv
+43,1,688:update__13stBattleFieldFf
+43,1,7D0:getFighterStartPos__13stBattleFieldFP5Vec3fi
+43,1,B5C:create__13grBattleFieldFiPCcPCc
+43,1,C34:__dt__13grBattleFieldFv
+43,1,C8C:update__13grBattleFieldFf
 43,1,F84:_prolog
 43,1,FCC:_epilog
 43,1,1014:_unresolved
