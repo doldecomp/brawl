@@ -9790,6 +9790,14 @@ CC008000:WGPIPE
 // .text
 100,1,0:__register_global_object
 100,1,1C:__destroy_global_chain
+100,1,70:__ct__9ftCaptainFlQ25Heaps8HeapTypeQ25Heaps8HeapTypeQ25Heaps8HeapType
+100,1,3440:__dt__19wnCaptainBlueFalconFv
+100,1,49D4:__dt__16wnCaptainFinalBgFv
+100,1,8A20:processFixCamera__9ftCaptainFv
+100,1,8A98:notifyEventAnimCmd__9ftCaptainFP9acAnimCmdP16soModuleAccesseri
+100,1,8BD4:notifyEventChangeStatus__9ftCaptainFiiP12soStatusDataP16soModuleAccesser
+100,1,8C7C:notifyEventLink__9ftCaptainFP15soLinkEventArgsP16soModuleAccesserP11StageObjecti
+100,1,93EC:__dt__9ftCaptainFv
 100,1,1589C:_prolog
 100,1,158E4:_epilog
 100,1,1592C:_unresolved
