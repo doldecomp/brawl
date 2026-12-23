@@ -103,11 +103,10 @@ void gfTaskScheduler::updateStatusPre() {
     }
 }
 
-// NONMATCHING regswap: request loop counter should be r27, not r29
 void gfTaskScheduler::process(bool p1) {
     UnkTaskRequest* req;
     u32 count;
-    s32 k;
+    gfTask** list;
     s32 i;
     gfTask* task;
     updateStatusPre();
@@ -118,7 +117,7 @@ void gfTaskScheduler::process(bool p1) {
         // UBFIX: logic depends on shift overflow?
         if (!unk8 || !(1 << i)) {
             // loop over task priority levels?
-            gfTask** list = unk14;
+            list = unk14;
             for (s32 j = 0; j < unk14Size; j++, list++) {
                 gfTask* curr = *list;
                 unk6 = j;
@@ -157,7 +156,7 @@ void gfTaskScheduler::process(bool p1) {
     count = m_numPendingPrioUpdates;
     if (count) {
         req = m_pendingPrioUpdates;
-        for (k = 0; k < count; req++, k++) {
+        for (s32 k = 0; k < count; req++, k++) {
             task = getTaskById(req->m_category, req->m_taskId);
             if (task) {
                 if (!task->unk2C_b0) {
