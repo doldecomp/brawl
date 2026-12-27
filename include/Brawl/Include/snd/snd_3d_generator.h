@@ -16,9 +16,9 @@ public:
     void setPos(Vec3f* pos);
     s32 playSE(SndID sndID, int unk, int unk2, int unk4);
     s32 prepareSE(SndID p1, s32 p2);
-    bool isPrepared(s32 handleId) const;
+    bool isPreparedSE(s32 handleId) const;
     void startSE(s32 p1, s32 p2);
     void stopSE(s32 p1, s32 p2);
-    void stopSEID(s32 p1, SndID sndID, s32 p3) const;
+    void stopGroupId(s32 p1, SndID sndID, s32 p3) const;
     bool isPlay(s32 handleId) const;
 };
