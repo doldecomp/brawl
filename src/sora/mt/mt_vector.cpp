@@ -1,6 +1,6 @@
 #include <math.h>
 #include <mt/mt_common.h>
-#include <mt/mt_matrix.h>
+#include <mt/mt_quaternion.h>
 #include <mt/mt_vector.h>
 #include <nw4r/math/math_types.h>
 #include <types.h>
@@ -52,7 +52,7 @@ void Vec2f::rot(Vec2f* out, float rot) const {
     } else if (isZero(rot) == true) {
         *out = *this;
     } else {
-        nw4r::math::QUAT q;
+        Quat q;
         Vec3f axis(0.0f, 0.0f, 1.0f);
         Vec3f v(m_x, m_y, 0.0f);
         Vec3f res;
@@ -62,8 +62,8 @@ void Vec2f::rot(Vec2f* out, float rot) const {
             while (rot < -PI)
                 rot += TWO_PI;
         }
-        mtQuatRotAxis(&q, &axis, rot);
-        mtQuatRotVec(&q, &v, &res);
+        q.set(&axis, rot);
+        q.rot(&v, &res);
         out->m_x = res.m_x;
         out->m_y = res.m_y;
     }
@@ -97,9 +97,9 @@ void Vec3f::normalize(const Vec3f* input) {
 }
 
 void Vec3f::rot(const Vec3f* axis, float rot, Vec3f* out) const {
-    nw4r::math::QUAT q;
-    mtQuatRotAxis(&q, axis, rot);
-    mtQuatRotVec(&q, this, out);
+    Quat q;
+    q.set(axis, rot);
+    q.rot(this, out);
 }
 
 float Vec3f::angle(const Vec3f* v) const {

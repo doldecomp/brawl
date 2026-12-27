@@ -1,6 +1,7 @@
 #include <math.h>
 #include <mt/mt_common.h>
 #include <mt/mt_matrix.h>
+#include <mt/mt_quaternion.h>
 #include <mt/mt_trig.h>
 #include <mt/mt_vector.h>
 #include <nw4r/math/math_types.h>
@@ -166,7 +167,7 @@ void Matrix::mulPos(register const Vec3f* pos, register float* outVec) const {
 #endif
 }
 
-void Matrix::setQuat(const nw4r::math::QUAT* quat) {
+void Matrix::set(const Quat* quat) {
     float x = quat->x;
     float y = quat->y;
     float z = quat->z;
@@ -207,7 +208,7 @@ void Matrix::normalize() {
     m[2][2] *= invZ;
 }
 
-void Matrix::getScale(Vec3f* outScale) const {
+void Matrix::getScalingFactor(Vec3f* outScale) const {
     float x = m[0][0] * m[0][0] + m[1][0] * m[1][0] + m[2][0] * m[2][0];
     float y = m[0][1] * m[0][1] + m[1][1] * m[1][1] + m[2][1] * m[2][1];
     float z = m[0][2] * m[0][2] + m[1][2] * m[1][2] + m[2][2] * m[2][2];
@@ -264,7 +265,7 @@ void Matrix::scale(register const Vec3f* scale, register Matrix* outMatrix) cons
 #endif
 }
 
-void Matrix::setRotX(float angle) {
+void Matrix::setRotateX(float angle) {
     float s = sinf(angle);
     float c = cosf(angle);
     setIdentity();
@@ -274,7 +275,7 @@ void Matrix::setRotX(float angle) {
     m[2][2] = c;
 }
 
-void Matrix::setRotY(float angle) {
+void Matrix::setRotateY(float angle) {
     float s = sinf(angle);
     float c = cosf(angle);
     setIdentity();
@@ -284,7 +285,7 @@ void Matrix::setRotY(float angle) {
     m[2][2] = c;
 }
 
-void Matrix::setRotZ(float angle) {
+void Matrix::setRotateZ(float angle) {
     float s = sinf(angle);
     float c = cosf(angle);
     setIdentity();
@@ -294,31 +295,31 @@ void Matrix::setRotZ(float angle) {
     m[1][1] = c;
 }
 
-void Matrix::rotXYZ(const Vec3f* rot) {
+void Matrix::rot(const Vec3f* rot) {
     Matrix mtx(true);
-    mtx.setRotXYZ(rot->m_x, rot->m_y, rot->m_z);
+    mtx.setRotate(rot->m_x, rot->m_y, rot->m_z);
     mul(&mtx, this);
 }
 
 void Matrix::rotX(float angle) {
     Matrix mtx(true);
-    mtx.setRotX(angle);
+    mtx.setRotateX(angle);
     mul(&mtx, this);
 }
 
 void Matrix::rotY(float angle) {
     Matrix mtx(true);
-    mtx.setRotY(angle);
+    mtx.setRotateY(angle);
     mul(&mtx, this);
 }
 
 void Matrix::rotZ(float angle) {
     Matrix mtx(true);
-    mtx.setRotZ(angle);
+    mtx.setRotateZ(angle);
     mul(&mtx, this);
 }
 
-void Matrix::setRotXYZ(float x, float y, float z) {
+void Matrix::setRotate(float x, float y, float z) {
     float sinX, sinY, sinZ, cosX, cosY, cosZ;
     mtSinCosf(x, &sinX, &cosX);
     mtSinCosf(y, &sinY, &cosY);
@@ -386,7 +387,7 @@ void Matrix::setSRT(const Vec3f& scale, const Vec3f& rot, const Vec3f& trans) {
 
 void Matrix::getSRT(Vec3f* outScale, Vec3f* outRot, Vec3f* outTrans) const {
     outTrans->set(m[0][3], m[1][3], m[2][3]);
-    getScale(outScale);
+    getScalingFactor(outScale);
     getRotate(outRot);
 }
 
@@ -482,9 +483,9 @@ void Matrix::inverse(Matrix* outMatrix) const {
                          outMatrix->m[2][2] * m[2][3];
 }
 
-void mtMtx44Transpose(register const nw4r::math::MTX44* mtx,
-                      register nw4r::math::MTX44* outMtx) {
+void Matrix4::transpose(register Matrix4* outMatrix) const {
 #ifdef MATCHING
+    register const Matrix4* mtx = this;
     register float a, b, c, d;
     asm {
         psq_l      a, 0x0(mtx), 0, 0
@@ -493,31 +494,31 @@ void mtMtx44Transpose(register const nw4r::math::MTX44* mtx,
         ps_merge11 d, a, b
         psq_l      a, 0x8(mtx), 0, 0
         psq_l      b, 0x18(mtx), 0, 0
-        psq_st     c, 0x0(outMtx), 0, 0
+        psq_st     c, 0x0(outMatrix), 0, 0
         ps_merge00 c, a, b
-        psq_st     d, 0x10(outMtx), 0, 0
+        psq_st     d, 0x10(outMatrix), 0, 0
         ps_merge11 d, a, b
         psq_l      a, 0x20(mtx), 0, 0
         psq_l      b, 0x30(mtx), 0, 0
-        psq_st     c, 0x20(outMtx), 0, 0
+        psq_st     c, 0x20(outMatrix), 0, 0
         ps_merge00 c, a, b
-        psq_st     d, 0x30(outMtx), 0, 0
+        psq_st     d, 0x30(outMatrix), 0, 0
         ps_merge11 d, a, b
         psq_l      a, 0x28(mtx), 0, 0
         psq_l      b, 0x38(mtx), 0, 0
-        psq_st     c, 0x8(outMtx), 0, 0
+        psq_st     c, 0x8(outMatrix), 0, 0
         ps_merge00 c, a, b
-        psq_st     d, 0x18(outMtx), 0, 0
+        psq_st     d, 0x18(outMatrix), 0, 0
         ps_merge11 d, a, b
-        psq_st     c, 0x28(outMtx), 0, 0
-        psq_st     d, 0x38(outMtx), 0, 0
+        psq_st     c, 0x28(outMatrix), 0, 0
+        psq_st     d, 0x38(outMatrix), 0, 0
     }
 #else
-    nw4r::math::MTX44 tmp;
+    Matrix4 tmp;
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++)
-            tmp.m[j][i] = mtx->m[i][j];
+            tmp.m[j][i] = m[i][j];
     }
-    *outMtx = tmp;
+    *outMatrix = tmp;
 #endif
 }

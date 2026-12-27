@@ -46,10 +46,10 @@ public:
     void setEffectVol(bool unused, bool setImmediately, float volume);
     s32 prepareSE(SndID p1, s32 p2, s32 p3);
     s32 prepareSE(SndID p1, nw4r::snd::Sound3DActor* actor, s32 p3, s32 p4);
-    bool isPrepared(s32 handleId) const;
+    bool isPreparedSE(s32 handleId) const;
     void setPan(s32 p1, float p2);
     void startSE(s32 p1, s32 p2, s32 p3);
-    void stopSEID(s32 p1, SndID sndID, s32 p3) const;
+    void stopGroupId(s32 p1, SndID sndID, s32 p3) const;
     bool isPlay(s32 handleId);
     bool isPlaySEID(SndID sndID);
     bool playBGM(int bgmId, u32 fade, bool);

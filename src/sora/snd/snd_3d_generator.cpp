@@ -59,8 +59,8 @@ s32 snd3DGenerator::prepareSE(SndID p1, s32 p2) {
     return sndSys->prepareSE(p1, p2, -1);
 }
 
-bool snd3DGenerator::isPrepared(s32 handleId) const {
-    return g_sndSystem->isPrepared(handleId);
+bool snd3DGenerator::isPreparedSE(s32 handleId) const {
+    return g_sndSystem->isPreparedSE(handleId);
 }
 
 void snd3DGenerator::startSE(s32 p1, s32 p2) {
@@ -71,8 +71,8 @@ void snd3DGenerator::stopSE(s32 p1, s32 p2) {
     g_sndSystem->stopSE(p1, p2);
 }
 
-void snd3DGenerator::stopSEID(s32 p1, SndID sndID, s32 p3) const {
-    g_sndSystem->stopSEID(p1, sndID, p3);
+void snd3DGenerator::stopGroupId(s32 p1, SndID sndID, s32 p3) const {
+    g_sndSystem->stopGroupId(p1, sndID, p3);
 }
 
 bool snd3DGenerator::isPlay(s32 handleId) const {

@@ -5,6 +5,8 @@
 #include <nw4r/math/math_types.h>
 #include <types.h>
 
+class Quat;
+
 class Matrix : public nw4r::math::MTX34 {
 public:
     inline float& operator()(int row, int col) {
@@ -19,18 +21,18 @@ public:
     void mulVec(const Vec3f* vec, Vec3f* outVec) const;
     void mulPos(const Vec3f* pos, Vec3f* outVec) const;
     void mulPos(const Vec3f* pos, float* outVec) const;
-    void setQuat(const nw4r::math::QUAT* quat);
+    void set(const Quat* quat);
     void normalize();
-    void getScale(Vec3f* outScale) const;
+    void getScalingFactor(Vec3f* outScale) const;
     void scale(const Vec3f* scale, Matrix* outMatrix) const;
-    void setRotX(float angle);
-    void setRotY(float angle);
-    void setRotZ(float angle);
-    void rotXYZ(const Vec3f* rot);
+    void setRotateX(float angle);
+    void setRotateY(float angle);
+    void setRotateZ(float angle);
+    void rot(const Vec3f* rot);
     void rotX(float angle);
     void rotY(float angle);
     void rotZ(float angle);
-    void setRotXYZ(float x, float y, float z);
+    void setRotate(float x, float y, float z);
     void getRotate(Vec3f* outRot) const;
     void setTrans(float x, float y, float z);
     void trans(float x, float y, float z);
@@ -76,7 +78,8 @@ public:
 };
 static_assert(sizeof(Matrix) == 48, "Class is wrong size!");
 
-void mtMtx44Transpose(const nw4r::math::MTX44* mtx, nw4r::math::MTX44* outMtx);
-void mtQuatRotAxis(nw4r::math::QUAT* out, const Vec3f* axis, float angle);
-void mtQuatMul(const nw4r::math::QUAT* q1, const nw4r::math::QUAT* q2, nw4r::math::QUAT* out);
-void mtQuatRotVec(const nw4r::math::QUAT* q, const Vec3f* v, Vec3f* out);
+class Matrix4 : public nw4r::math::MTX44 {
+public:
+    void transpose(Matrix4* outMatrix) const;
+};
+static_assert(sizeof(Matrix4) == 64, "Class is wrong size!");
