@@ -5302,6 +5302,7 @@ CC008000:WGPIPE
 27,1,F1C:__ml__FfRC5Vec3f
 27,1,F38:length__5Vec3fFv
 27,1,3C64:activate__11StageObjectFffP5Vec3fb
+27,1,4AB8:processUpdate__11StageObjectFv
 27,1,5F30:isNull__10soNullableCFv
 27,1,677C:addObserver__22soAnimCmdEventObserverFsSc
 27,1,77B8:addObserver__41soEventObserver<22soAnimCmdEventObserver>Fii
@@ -5979,6 +5980,7 @@ CC008000:WGPIPE
 27,1,129818:addObserver__33soCollisionReflectorEventObserverFsSc
 27,1,12B4F0:start__7FighterFP5Vec3fffib
 27,1,12CD58:setupEquipment__7FighterFv
+27,1,12E7C8:processFixPosition__7FighterFv
 27,1,1370C0:startScaling__7FighterFQ27Fighter11ScalingKindQ27Fighter11ScalingType
 27,1,138900:setCurry__7FighterFbi
 27,1,138F64:setSuperStar__7FighterFbib
