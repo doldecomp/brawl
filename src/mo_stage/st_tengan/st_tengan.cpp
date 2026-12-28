@@ -2,6 +2,7 @@
 #include <cm/cm_subject.h>
 #include <gf/gf_archive.h>
 #include <gf/gf_camera.h>
+#include <gf/gf_slow_manager.h>
 #include <gr/gr_madein.h>
 #include <gm/gm_lib.h>
 #include <memory.h>
@@ -29,22 +30,65 @@
 
 stClassInfoImpl<Stages::Tengan, stTengan> stTengan::bss_loc_14;
 
-stTengan::stTengan() : stMelee("stTengan", Stages::Tengan) {
-    
-//    void* m_shrineStageData;
-    m_substage = 0;
-    m_slow = -1;
-    unk1d8 = 0.0;
-    unk1dc = 0.0;
-    unk1e0 = 0.0;
-    unk1e4 = 0.0;
-    unk1e8 = 0.0;
-    unk1ec = 0.0;
-    unk1f0 = 0.0;
-    unk1f4 = 0.0;
-    unk1f8 = 0.0;
-    unk1fc = 0.0;
-    unk200 = 0.0;
+stTengan::stTengan() : stMelee("stTengan", Stages::Tengan), m_substage(0), m_slow(0xff) {
+    unk1d8 = 0.0f;
+    unk1dc = 0.0f;
+    unk1e0 = 0.0f;
+    unk1e4 = 0.0f;
+    unk1e8 = 0.0f;
+    unk1ec = 0.0f;
+    unk1f0 = 0.0f;
+    unk1f4 = 0.0f;
+    unk1f8 = 0.0f;
+    unk1fc = 0.0f;
+    unk200 = 0.0f;
+    unk210 = -1;
+    unk214 = 0;
+    unk218 = -1;
+    posDialga.m_x = 0.0f;
+    posDialga.m_y = 0.0f;
+    posDialga.m_z = 0.0f;
+    unke40 = 0.0f;
+    unke44 = 0.0f;
+    unke48 = 0.0f;
+    unke4c = 0;
+    unke50 = 0;
+    unke54 = 0;
+    unke55 = 0;
+    unke58 = 0.0f;
+    unke5c = 0.0f;
+    unke60 = 0;
+    m_rebuildTimer = 0.0f;
+    m_stateFloorL = 0;
+    m_stateFloorC = 0;
+    m_stateFloorR = 0;
+    unke6b = 0;
+    memset(posAshibaWork, 0, sizeof(posAshibaWork));
+    unke9c = -1;
+    unkea0 = -1;
+    unkea4 = 0.0f;
+    unkea8 = 0;
+    unkeac = 0;
+    unkeb0 = -1;
+    unkeb4 = 0;
+    unkeb8 = 0;
+    unkeb9 = 0;
+    unkeba = 0;
+    unkebc = 0.0f;
+    unkec0 = 0.0f;
+    unkec4 = 0.0f;
+    unkec8 = 0;
+    unkecc = 0.0f;
+    unked0 = 0.0f;
+    unked4 = 0.0f;
+    unked8 = 0.0f;
+    unkedc = 0;
+    unkee0 = -1;
+    unkee4 = -1;
+    unkee8 = -1;
+    unkeec = 0.0f;
+    unkef0 = 0;
+    m_slow = 0xff;
 }
 
 stTengan* stTengan::create() {
@@ -56,8 +100,8 @@ stTengan::~stTengan() {
     gfCopyEFBMgr::getInstance()->m_104=false;
     gfCopyEFBMgr::getInstance()->m_108=0x80;
     g_gfSceneRoot->m_transformFlag.m_mask &= 0xFFFFFF;
-    if (m_slow != -1) {
-        
+    if (m_slow != 0xff) {
+        gfSlowManager::removeRequest(m_slow + 0);
     }
 }
 
@@ -564,8 +608,45 @@ void stTengan::createObjDialga(int index) {
         addGround(legend);
         legend->startup(m_fileData, 0, gfSceneRoot::Layer_Ground);
         legend->setStageData(m_stageData);
-        //legend->setMotion(0);
+        Vec3f rot;
+        Vec3f pos;
+        if (index == 3) {
+            rot.m_x = 0.0f;
+            rot.m_y = 0.0f;
+            rot.m_z = 0.0f;
+            pos.m_x = 0.0f;
+            pos.m_y = 40.0f;
+            pos.m_z = 0.0f;
+        }
+        if (index == 18) {
+            rot.m_x = 0.0f;
+            rot.m_y = 0.0f;
+            rot.m_z = 0.0f;
+        }
+        if (index == 19) {
+            rot.m_x = 0.0f;
+            rot.m_y = 30.0f;
+            rot.m_z = 0.0f;
+        }
+        legend->setRot(&rot);
         legend->initializeEntity();
+        if (static_cast<u8>(index - 15) <= 2) {
+            rot.m_x = 0.0f;
+            rot.m_y = 45.0f - 90.0f * randf();
+            rot.m_z = 0.0f;
+            float z = -30.0f + (10.0f - 20.0f * randf());
+            pos.m_x = 60.0f - 120.0f * randf();
+            pos.m_y = 0.0f;
+            pos.m_z = z;
+            legend->setMotion(0);
+            legend->setPos(&pos);
+            legend->setRot(&rot);
+            Vec3f scale;
+            scale.m_x = 3.0f;
+            scale.m_y = 3.0f;
+            scale.m_z = 3.0f;
+            legend->setScale(&scale);
+        }
     }
 }
 
@@ -709,20 +790,22 @@ void stTengan::updateEvent(float deltaFrame) {
     }
 }
 
-u32 stTengan::getZoneLightSetIndex(Vec2f *position) {
+u32 stTengan::getZoneLightSetIndex(Vec3f *position) {
     if (position == NULL) {
         return 20;
     }
-    if (position->m_x < -78.0f) {
+    float x = position->m_x;
+    float y = position->m_y;
+    if (x < -78.0f) {
         return 20;
     }
-    if (position->m_x > 78.0f) {
+    if (x > 78.0f) {
         return 20;
     }
-    if (position->m_y < -60.0f) {
+    if (y < -60.0f) {
         return 20;
     }
-    if (position->m_y > -16.0f) {
+    if (y > -16.0f) {
         return 20;
     }
     return 21;

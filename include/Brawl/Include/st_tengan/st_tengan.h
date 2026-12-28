@@ -41,9 +41,9 @@ class stTengan : public stMelee {
     float unk200;
     s32 m_substage;
     snd3DGenerator snd_gen;
-    u32 unk210;
-    u32 unk214;
-    u32 unk218;
+    s32 unk210;
+    s32 unk214;
+    s32 unk218;
     grTenganEvent event1;
     grTenganEvent event2;
     grTenganEvent eventLegendDisappear;
@@ -79,13 +79,13 @@ class stTengan : public stMelee {
     u8 m_stateFloorR;
     u8 unke6b;
     Vec3f posAshibaWork[4];
-    u32 unke9c;
-    u32 unkea0;
+    s32 unke9c;
+    s32 unkea0;
     float unkea4;
     u8 unkea8;
-    u32 unkeac;
-    u32 unkeb0;
-    u32 unkeb4;
+    s32 unkeac;
+    s32 unkeb0;
+    s32 unkeb4;
     u8 unkeb8;
     u8 unkeb9;
     u8 unkeba;
@@ -97,13 +97,13 @@ class stTengan : public stMelee {
     float unked0;
     float unked4;
     float unked8;
-    u32 unkedc;
-    u32 unkee0;
-    u32 unkee4;
-    float unkee8;
+    s32 unkedc;
+    s32 unkee0;
+    s32 unkee4;
+    s32 unkee8;
     float unkeec;
     u8 unkef0;
-    char m_slow;
+    u8 m_slow;
 
   public:
     bool eventRebuildStageUpdate();
@@ -120,7 +120,7 @@ class stTengan : public stMelee {
     virtual bool loading();
     virtual void update(float deltaFrame);
     virtual void updateEvent(float deltaFrame);
-    virtual u32 getZoneLightSetIndex(Vec2f *position);
+    virtual u32 getZoneLightSetIndex(Vec3f *position);
     virtual GXColor getFinalTechniqColor() { return nw4r::ut::Color(0x1400047d); }
     virtual bool isBamperVector() { return true; }
     static stTengan* create();
